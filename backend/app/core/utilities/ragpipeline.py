@@ -92,12 +92,12 @@ def run_full_pipeline(company, role, level):
         vector=qvec,
         top_k=10,
         include_metadata=True,
-        filter=metadata_filter  # can be None
+        filter=metadata_filter 
     )
 
     matches = res.get("matches", []) or []
 
-    # Optional: keep retry without filter if the strict filter yields nothing
+    # Retry without filter if the strict filter yields nothing
     if not matches and metadata_filter:
         print("No results with filter; retrying without filter…")
         res = index.query(vector=qvec, top_k=10, include_metadata=True)
